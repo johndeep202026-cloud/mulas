@@ -85,6 +85,10 @@ button:hover {
     line-height: 1.7;
     overflow-wrap: anywhere;
 }
+
+#secretText {
+    color: #2196ff;
+}
 </style>
 </head>
 
@@ -110,24 +114,24 @@ button:hover {
 
 <div id="content">
     <h1>Welcome البغلة</h1>
-<h1 id="secretText" style="color: #2196ff;">
-    YOUR_TEXT_HERE
-</h1></div>
+    <h1 id="secretText"></h1>
+</div>
 
 <script>
-// CHANGE THESE TWO VALUES
-const CORRECT_PASSWORD = "111222";
-const SECRET_MESSAGE = "baghla pro max";
+// Obfuscated values (Base64)
+const _0xpass = "MTExMjIy";
+const _0xmsg = "YmFnaGxhIHBybyBtYXg=";
 
 document.getElementById("passwordForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
     const entered = document.getElementById("password").value;
 
-    if (entered === CORRECT_PASSWORD) {
+    if (btoa(entered) === _0xpass) {
         document.getElementById("login").style.display = "none";
         document.getElementById("content").style.display = "block";
-        document.getElementById("secretText").textContent = SECRET_MESSAGE;
+
+        document.getElementById("secretText").textContent = atob(_0xmsg);
     } else {
         document.getElementById("error").style.display = "block";
         document.getElementById("password").value = "";
