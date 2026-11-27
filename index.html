@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Access</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0b0f19;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.modal {
+    width: 90%;
+    max-width: 380px;
+    padding: 35px 25px;
+    background: #151c2c;
+    border: 1px solid #293449;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 50px #0008;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+p {
+    color: #aab4c5;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 18px 0 12px;
+    background: #0b0f19;
+    border: 1px solid #39465d;
+    border-radius: 9px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #4f7cff;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3865e8;
+}
+
+#error {
+    color: #ff6b6b;
+    display: none;
+    margin-top: 12px;
+}
+
+#content {
+    display: none;
+    text-align: center;
+    padding: 25px;
+    max-width: 600px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="modal" id="login">
+    <h2>You know the password 😉</h2>
+    <p>Enter the password to continue.</p>
+
+    <form id="passwordForm">
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            autocomplete="off"
+            required
+        >
+        <button type="submit">Unlock</button>
+    </form>
+
+    <div id="error">Incorrect password. Try again.</div>
+</div>
+
+<div id="content">
+    <h1>Welcome!</h1>
+    <p id="secretText">YOUR_TEXT_HERE</p>
+</div>
+
+<script>
+// CHANGE THESE TWO VALUES
+const CORRECT_PASSWORD = "111222";
+const SECRET_MESSAGE = "YOUR_TEXT_HERE";
+
+document.getElementById("passwordForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const entered = document.getElementById("password").value;
+
+    if (entered === CORRECT_PASSWORD) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+        document.getElementById("secretText").textContent = SECRET_MESSAGE;
+    } else {
+        document.getElementById("error").style.display = "block";
+        document.getElementById("password").value = "";
+    }
+});
+</script>
+
+</body>
+</html>
